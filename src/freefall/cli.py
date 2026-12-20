@@ -1547,6 +1547,11 @@ def build_parser() -> argparse.ArgumentParser:
     b.set_defaults(func=cmd_bench)
     serve = sub.add_parser("serve", help="listen for v1 app sessions")
     serve.add_argument("--host", default="127.0.0.1")
+    serve.add_argument(
+        "--allow-remote",
+        action="store_true",
+        help="listen on a non-loopback address without an owner token (anyone who can reach it can drive this computer)",
+    )
     serve.add_argument("--port", type=int, default=8765)
     for key in ("provider", "decider", "stt", "config"):
         serve.add_argument("--" + key)
@@ -1803,6 +1808,19 @@ def exit_with_app(stdin=None) -> None:
     threading.Thread(target=watch, name="exit-with-app", daemon=True).start()
 
 
+def _is_loopback_host(host) -> bool:
+    """True for localhost and loopback IP literals (127.0.0.0/8, ::1)."""
+    import ipaddress
+
+    h = str(host or "").strip().strip("[]").lower()
+    if h == "localhost":
+        return True
+    try:
+        return ipaddress.ip_address(h).is_loopback
+    except ValueError:
+        return False
+
+
 def cmd_serve(args):
     from .server import serve
 
@@ -1844,6 +1862,20 @@ def cmd_serve(args):
     if not 0 <= args.port <= 65535:
         print(f"error: port must be 0-65535, got {args.port}", file=sys.stderr)
         return 2
+    # This brain moves the mouse and types on this computer. On a non-loopback
+    # address with no owner token, anyone on the network could drive it.
+    if not _is_loopback_host(args.host) and not getattr(args, "allow_remote", False):
+        from .server import OWNER_TOKEN_ENV
+
+        token = os.environ.get(OWNER_TOKEN_ENV) or ""
+        if len(token) < 32:
+            print(
+                f"error: refusing to listen on {args.host}: it is not a loopback address and no owner token is set, "
+                "so anyone who can reach it could control this computer. Use --host 127.0.0.1, "
+                "or pass --allow-remote if you really mean it.",
+                file=sys.stderr,
+            )
+            return 2
     print(
         f"brain listening on ws://{args.host}:{args.port}/v1/session (provider={cfg.provider} decider={cfg.decider})",
         flush=True,

@@ -22,8 +22,33 @@ def test_a_port_outside_the_range_is_refused(port, capsys, tmp_path, monkeypatch
 
 def test_a_host_that_cannot_be_resolved_is_refused(capsys, tmp_path, monkeypatch):
     monkeypatch.setenv("FREEFALL_DATA_DIR", str(tmp_path / "data"))
-    rc = main(["serve", "--host", "not a host", "--port", "8765"])
+    rc = main(["serve", "--host", "not a host", "--port", "8765", "--allow-remote"])
     err = capsys.readouterr().err
     assert rc == 2
     assert "cannot listen on not a host:8765" in err
     assert "Traceback" not in err
+
+
+@pytest.mark.parametrize("host", ["0.0.0.0", "::", "192.168.1.20", "example.com"])
+def test_a_network_address_without_an_owner_token_is_refused(host, capsys, tmp_path, monkeypatch):
+    monkeypatch.setenv("FREEFALL_DATA_DIR", str(tmp_path / "data"))
+    monkeypatch.delenv("FREEFALL_OWNER_TOKEN", raising=False)
+    rc = main(["serve", "--host", host, "--port", "8765"])
+    err = capsys.readouterr().err
+    assert rc == 2
+    assert f"refusing to listen on {host}" in err
+    assert "Traceback" not in err
+
+
+@pytest.mark.parametrize("host", ["127.0.0.1", "127.0.0.2", "::1", "[::1]", "localhost", "LOCALHOST"])
+def test_loopback_hosts_count_as_local(host):
+    from freefall.cli import _is_loopback_host
+
+    assert _is_loopback_host(host)
+
+
+@pytest.mark.parametrize("host", ["0.0.0.0", "::", "10.0.0.1", "example.com", "", None])
+def test_other_hosts_do_not_count_as_local(host):
+    from freefall.cli import _is_loopback_host
+
+    assert not _is_loopback_host(host)
