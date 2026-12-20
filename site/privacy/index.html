@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<title>What leaves your computer · FreeSkydive</title>
+<meta name="description" content="What FreeSkydive sends, and to whom: screen frames, voice audio and accessibility text, only to the model providers you pick. No telemetry.">
+<link rel="canonical" href="https://freeskydive.vercel.app/privacy">
+<meta property="og:image" content="https://freeskydive.vercel.app/og.jpg">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+  <a class="brand" href="/" aria-label="FreeSkydive home"><img src="/favicon.svg" alt="" width="28" height="28"><span>Free<b>Skydive</b></span></a>
+  <a class="btn btn-sm" href="/#install">Install</a>
+</div></header>
+<main id="main" class="article"><div class="wrap narrow">
+<p class="kicker">Privacy</p>
+<h1>What leaves your computer</h1>
+<div class="note-box">
+<p><b>Short answer.</b> FreeSkydive sends three kinds of data, and only to the model providers you pick: screen frames, your voice while you talk to it, and the accessibility text (button and field names) of the app it works in. There is no telemetry: nothing goes to the authors, and timing logs stay on your computer.</p>
+</div>
+
+<h2>Screen frames</h2>
+<p>JPEG images of the screen, downscaled (long edge at most 1280 px). The newest frame goes to the model once per planning turn. By default every window on your display is captured except FreeSkydive's own. <b>Private mode</b> captures only the one app you pick; if that app has no window on screen, nothing is captured.</p>
+
+<h2>Audio</h2>
+<p>The microphone is open only while you hold the talk shortcut (<kbd>⌃</kbd> <kbd>Space</kbd> by default). The clip goes to a speech-to-text provider, OpenAI by default; Gemini or any OpenAI-compatible server can be set instead. Live mode (a preview, off by default) hears you continuously while it is on.</p>
+
+<h2>Accessibility text</h2>
+<p>When a target app is set, FreeSkydive reads that app's on-screen elements (role, name, a short value, position) so the model can press a button by number. Only that app is read, password fields are never listed, and elements outside the captured frame are dropped.</p>
+
+<h2>What never leaves</h2>
+<ul>
+<li><b>Telemetry.</b> There is none.</li>
+<li><b>Your API keys</b>, except to the provider they belong to. They live in your login Keychain, are never written to files or logs, and provider errors that echo a key back are scrubbed.</li>
+<li><b>Password field values.</b> They are never read.</li>
+</ul>
+
+<h2>Keep everything on your computer</h2>
+<ol>
+<li>Pick a local planner: <code>ollama:&lt;model&gt;</code>, <code>lmstudio:&lt;model&gt;</code> or <code>vllm:&lt;model&gt;</code>.</li>
+<li>Set the decision model to <code>local</code>.</li>
+<li>Type your requests instead of speaking, and leave Live mode off.</li>
+</ol>
+<p class="fine">If something here does not match the code, please open an issue on the repository.</p>
+</div></main>
+<footer><div class="wrap fine legal">MIT licensed. Not affiliated with OpenAI. <a href="https://github.com/krishnashahane/freeskydive" rel="noopener noreferrer">GitHub</a></div></footer>
+</body>
+</html>
