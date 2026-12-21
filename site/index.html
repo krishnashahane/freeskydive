@@ -53,10 +53,11 @@
 
 <main id="main">
   <section class="hero">
+    <div class="hero-bg" aria-hidden="true"><span class="b1"></span><span class="b2"></span><span class="b3"></span></div>
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Open source · MIT · No telemetry</p>
-        <h1>Talk.<br><span class="grad">It clicks.</span></h1>
+        <h1><span class="ln">Talk.</span><br><span class="ln"><span class="grad">It clicks.</span></span></h1>
         <p class="lede">FreeSkydive is a free voice and screen agent. Say what you want, and it sees your screen and clicks, types and scrolls in your apps, with the model you choose.</p>
         <div class="cta-row">
           <a class="btn" href="https://github.com/krishnashahane/freeskydive/releases/latest/download/FreeSkydive-macOS.dmg" rel="noopener noreferrer">
@@ -70,9 +71,9 @@
 
       <div class="demo" role="img" aria-label="Example: FreeSkydive replying to an email, with a countdown before it sends">
         <div class="win">
-          <div class="win-bar"><i></i><i></i><i></i><span>Mail</span></div>
+          <div class="win-bar"><i></i><i></i><i></i><span>Mail</span><button class="replay" type="button" hidden>Replay<span class="sr"> the demo</span></button></div>
           <div class="win-body">
-            <div class="mail-row"><b>Grace</b><span>Lunch on Friday?</span></div>
+            <div class="mail-row"><b>Grace</b><span>Lunch on Friday?</span><i class="ripple" aria-hidden="true"></i></div>
             <div class="mail-row dim"><b>Team</b><span>Weekly notes</span></div>
             <div class="mail-row dim"><b>Billing</b><span>Your receipt</span></div>
             <div class="cursor" aria-hidden="true"></div>
@@ -85,10 +86,12 @@
               <p class="said">“Reply to Grace: Friday works, see you at noon.”</p>
               <p class="doing">Reply to Grace · sends in <b class="count">3</b>s</p>
             </div>
+            <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
           </div>
           <div class="pop-actions">
             <span class="chip">Cancel</span><span class="chip chip-go">Send now</span>
           </div>
+          <span class="timer" aria-hidden="true"></span>
         </div>
         <p class="caption">Illustration with made-up data. Sending always waits for you.</p>
       </div>
@@ -106,7 +109,7 @@
     <div class="wrap">
       <p class="kicker">How it works</p>
       <h2>From your voice to a click, in four steps</h2>
-      <ol class="cards four">
+      <ol class="cards four steps">
         <li><span class="num">1</span><h3>Talk</h3><p>Hold <kbd>⌃</kbd> <kbd>Space</kbd> and say what you want, or type it in the menu bar.</p></li>
         <li><span class="num">2</span><h3>It sees</h3><p>Only frames that changed go to the model you chose. Private mode limits capture to one app.</p></li>
         <li><span class="num">3</span><h3>It acts</h3><p>One command at a time: click, type, scroll. It starts while you are still talking, and every step is logged.</p></li>
@@ -120,10 +123,10 @@
       <p class="kicker">Modes</p>
       <h2>Pick how hands-on it gets</h2>
       <ul class="cards four">
-        <li><span class="tag">Safe</span><h3>Dry-run</h3><p>Plans and shows where it would act. Posts nothing.</p></li>
-        <li><span class="tag tag-acc">Default</span><h3>Background</h3><p>Acts inside the app while your pointer stays put. Keep working.</p></li>
-        <li><span class="tag">Opt-in</span><h3>Drive</h3><p>Real mouse and keyboard. Move the mouse and you take over.</p></li>
-        <li><span class="tag">Never clicks</span><h3>Guide</h3><p>Ask “how do I…?” and it points, circles and draws arrows.</p></li>
+        <li><span class="tag">Safe</span><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path pathLength="1" d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle pathLength="1" cx="12" cy="12" r="3"/></svg></span><h3>Dry-run</h3><p>Plans and shows where it would act. Posts nothing.</p></li>
+        <li><span class="tag tag-acc">Default</span><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path pathLength="1" d="M12 3 2 8l10 5 10-5-10-5Z"/><path pathLength="1" d="m2 16 10 5 10-5"/></svg></span><h3>Background</h3><p>Acts inside the app while your pointer stays put. Keep working.</p></li>
+        <li><span class="tag">Opt-in</span><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path pathLength="1" d="M5 3l14 7-6 2-2 6-6-15Z"/><path pathLength="1" d="m13 12 6 6"/></svg></span><h3>Drive</h3><p>Real mouse and keyboard. Move the mouse and you take over.</p></li>
+        <li><span class="tag">Never clicks</span><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle pathLength="1" cx="12" cy="12" r="9"/><path pathLength="1" d="M8 12h8m-3-3 3 3-3 3"/></svg></span><h3>Guide</h3><p>Ask “how do I…?” and it points, circles and draws arrows.</p></li>
       </ul>
     </div>
   </section>
@@ -133,12 +136,12 @@
       <p class="kicker">Use cases</p>
       <h2>What you can ask it to do</h2>
       <ul class="cards three">
-        <li><h3>Answer email</h3><p>“Reply to Grace that Friday works.” It writes the reply and asks before sending.</p></li>
-        <li><h3>Find a video</h3><p>“Find the lecture on linear algebra and play it.”</p></li>
-        <li><h3>Add to your calendar</h3><p>“Put lunch with Sam on Thursday at one.”</p></li>
-        <li><h3>Organise files</h3><p>“Move the screenshots on my desktop into a folder.”</p></li>
-        <li><h3>Instant commands</h3><p>“Scroll down”, “next tab”, “zoom in” run in about a millisecond, with no model at all.</p></li>
-        <li><h3>Hands-free computing</h3><p>For anyone who finds a mouse or keyboard hard: speak, and it does the clicking.</p></li>
+        <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path pathLength="1" d="M3 6h18v12H3z"/><path pathLength="1" d="m3 7 9 6 9-6"/></svg></span><h3>Answer email</h3><p>“Reply to Grace that Friday works.” It writes the reply and asks before sending.</p></li>
+        <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect pathLength="1" x="3" y="5" width="18" height="14" rx="3"/><path pathLength="1" d="m10 9 5 3-5 3V9Z"/></svg></span><h3>Find a video</h3><p>“Find the lecture on linear algebra and play it.”</p></li>
+        <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect pathLength="1" x="3" y="5" width="18" height="16" rx="2"/><path pathLength="1" d="M3 10h18M8 3v4m8-4v4"/></svg></span><h3>Add to your calendar</h3><p>“Put lunch with Sam on Thursday at one.”</p></li>
+        <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path pathLength="1" d="M3 6a1 1 0 0 1 1-1h5l2 2h9a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6Z"/></svg></span><h3>Organise files</h3><p>“Move the screenshots on my desktop into a folder.”</p></li>
+        <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path pathLength="1" d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg></span><h3>Instant commands</h3><p>“Scroll down”, “next tab”, “zoom in” run in about a millisecond, with no model at all.</p></li>
+        <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle pathLength="1" cx="12" cy="4.5" r="1.8"/><path pathLength="1" d="M5 8.5l7 1.5 7-1.5M12 10v5m0 0-3.5 6M12 15l3.5 6"/></svg></span><h3>Hands-free computing</h3><p>For anyone who finds a mouse or keyboard hard: speak, and it does the clicking.</p></li>
       </ul>
     </div>
   </section>
@@ -170,14 +173,14 @@
         <table role="table">
           <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col"><span class="sr">Feature</span></th><th role="columnheader" scope="col" class="us">FreeSkydive</th><th role="columnheader" scope="col">OpenAI Skydive</th></tr></thead>
           <tbody role="rowgroup">
-            <tr role="row"><th role="rowheader" scope="row">Price</th><td role="cell" class="us">Free. Pay only your own model usage, or nothing with a local model.</td><td role="cell">Needs a paid ChatGPT plan</td></tr>
-            <tr role="row"><th role="rowheader" scope="row">Models</th><td role="cell" class="us">OpenAI, Anthropic, Gemini, OpenRouter, DeepSeek, Ollama, LM Studio</td><td role="cell">OpenAI only</td></tr>
-            <tr role="row"><th role="rowheader" scope="row">Runs fully local</th><td role="cell" class="us">Yes, with a local model and on-device speech</td><td role="cell">No</td></tr>
-            <tr role="row"><th role="rowheader" scope="row">Platforms</th><td role="cell" class="us">Mac; Windows and Linux in preview</td><td role="cell">macOS</td></tr>
-            <tr role="row"><th role="rowheader" scope="row">Source code</th><td role="cell" class="us">Open, MIT. Read every line.</td><td role="cell">Closed</td></tr>
-            <tr role="row"><th role="rowheader" scope="row">Acts without moving your pointer</th><td role="cell" class="us">Yes, Background mode</td><td role="cell">Not stated</td></tr>
-            <tr role="row"><th role="rowheader" scope="row">Other agents can drive it</th><td role="cell" class="us">Yes, built-in MCP server</td><td role="cell">Not stated</td></tr>
-            <tr role="row"><th role="rowheader" scope="row">Telemetry</th><td role="cell" class="us">None</td><td role="cell">Not stated</td></tr>
+            <tr role="row"><th role="rowheader" scope="row">Price</th><td role="cell" class="us"><span class="mk yes" aria-hidden="true"></span>Free. Pay only your own model usage, or nothing with a local model.</td><td role="cell">Needs a paid ChatGPT plan</td></tr>
+            <tr role="row"><th role="rowheader" scope="row">Models</th><td role="cell" class="us"><span class="mk yes" aria-hidden="true"></span>OpenAI, Anthropic, Gemini, OpenRouter, DeepSeek, Ollama, LM Studio</td><td role="cell">OpenAI only</td></tr>
+            <tr role="row"><th role="rowheader" scope="row">Runs fully local</th><td role="cell" class="us"><span class="mk yes" aria-hidden="true"></span>Yes, with a local model and on-device speech</td><td role="cell"><span class="mk no" aria-hidden="true"></span>No</td></tr>
+            <tr role="row"><th role="rowheader" scope="row">Platforms</th><td role="cell" class="us"><span class="mk yes" aria-hidden="true"></span>Mac; Windows and Linux in preview</td><td role="cell">macOS</td></tr>
+            <tr role="row"><th role="rowheader" scope="row">Source code</th><td role="cell" class="us"><span class="mk yes" aria-hidden="true"></span>Open, MIT. Read every line.</td><td role="cell"><span class="mk no" aria-hidden="true"></span>Closed</td></tr>
+            <tr role="row"><th role="rowheader" scope="row">Acts without moving your pointer</th><td role="cell" class="us"><span class="mk yes" aria-hidden="true"></span>Yes, Background mode</td><td role="cell">Not stated</td></tr>
+            <tr role="row"><th role="rowheader" scope="row">Other agents can drive it</th><td role="cell" class="us"><span class="mk yes" aria-hidden="true"></span>Yes, built-in MCP server</td><td role="cell">Not stated</td></tr>
+            <tr role="row"><th role="rowheader" scope="row">Telemetry</th><td role="cell" class="us"><span class="mk yes" aria-hidden="true"></span>None</td><td role="cell">Not stated</td></tr>
           </tbody>
         </table>
       </div>
@@ -212,7 +215,7 @@
 
       <h3>Or install in one line</h3>
       <p class="muted small">Checks the download against the release's SHA-256 sums before installing anything. No <code>sudo</code>.</p>
-      <div class="code">
+      <div class="code type">
         <pre id="curl-cmd"><code>curl -fsSL https://freeskydive.vercel.app/install.sh | sh</code></pre>
         <button class="copy" type="button" data-copy="curl-cmd">Copy</button>
       </div>
