@@ -2,6 +2,33 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/download/mac",
+      "destination": "https://github.com/krishnashahane/freeskydive/releases/latest/download/FreeSkydive-macOS.dmg",
+      "permanent": false
+    },
+    {
+      "source": "/source",
+      "destination": "https://github.com/krishnashahane/freeskydive",
+      "permanent": false
+    },
+    {
+      "source": "/guide",
+      "destination": "https://github.com/krishnashahane/freeskydive/blob/main/docs/GUIDE.md",
+      "permanent": false
+    },
+    {
+      "source": "/security",
+      "destination": "https://github.com/krishnashahane/freeskydive/blob/main/SECURITY.md",
+      "permanent": false
+    },
+    {
+      "source": "/freeskydive.git/:path*",
+      "destination": "https://github.com/krishnashahane/freeskydive.git/:path*",
+      "permanent": false
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",

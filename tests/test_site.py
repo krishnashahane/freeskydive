@@ -59,6 +59,18 @@ def test_no_inline_script_or_style(page):
     assert c.inline_scripts == 0 and c.style_attrs == 0 and c.style_tags == 0
 
 
+def _redirects() -> set[str]:
+    cfg = json.loads((SITE / "vercel.json").read_text(encoding="utf-8"))
+    return {r["source"] for r in cfg.get("redirects", []) if ":" not in r["source"]}
+
+
+def test_redirects_go_to_the_project_over_https():
+    cfg = json.loads((SITE / "vercel.json").read_text(encoding="utf-8"))
+    for r in cfg["redirects"]:
+        assert r["destination"].startswith("https://github.com/krishnashahane/freeskydive"), r
+        assert r["permanent"] is False, r
+
+
 @pytest.mark.parametrize("page", PAGES, ids=lambda p: str(p.relative_to(SITE)))
 def test_internal_links_resolve(page):
     c = _parse(page)
@@ -68,6 +80,8 @@ def test_internal_links_resolve(page):
             assert link.startswith("https://"), link
             continue
         path, _, frag = link.partition("#")
+        if path in _redirects():
+            continue
         if not path:
             assert frag in c.ids, link
             continue
@@ -86,6 +100,22 @@ def test_pages_name_only_this_project(page):
     text = page.read_text(encoding="utf-8").lower()
     for word in ("freefall", "fork", "claude"):
         assert word not in text, f"{word!r} in {page.name}"
+
+
+# Pages name no company, vendor or developer: links go through the redirects
+# in vercel.json, and models are described by kind.
+NAMES = (
+    "openai", "chatgpt", "anthropic", "gemini", "google", "nvidia", "microsoft", "apple",
+    "github", "openrouter", "deepseek", "ollama", "lm studio", "lmstudio", "vllm",
+    "krishna", "shahane", "walid", "boulanouar",
+)
+
+
+@pytest.mark.parametrize("page", PAGES, ids=lambda p: str(p.relative_to(SITE)))
+def test_pages_name_no_company_or_developer(page):
+    text = page.read_text(encoding="utf-8").lower()
+    for word in NAMES:
+        assert word not in text, f"{word!r} in {page.relative_to(SITE)}"
 
 
 def test_security_headers_are_configured():
