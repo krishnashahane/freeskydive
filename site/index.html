@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>FreeSkydive: talk to your computer, it clicks</title>
-<meta name="description" content="FreeSkydive is a free, open-source (MIT) voice and screen agent. Say what you want and it clicks, types and scrolls in your apps, with any model: OpenAI, Anthropic, Gemini, OpenRouter or a local model. No telemetry.">
+<meta name="description" content="FreeSkydive is a free, open-source (MIT) voice and screen agent. Say what you want and it clicks, types and scrolls in your apps, with any model you choose, hosted or fully local. No telemetry.">
 <meta name="theme-color" content="#0b0d12" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#f7f8fb" media="(prefers-color-scheme: light)">
 <meta name="color-scheme" content="light dark">
@@ -39,13 +39,14 @@
     <nav id="nav" aria-label="Main">
       <span class="nav-pill" aria-hidden="true"></span>
       <a href="#how">How it works</a>
+      <a href="#engine">Engine</a>
       <a href="#modes">Modes</a>
       <a href="#safety">Safety</a>
       <a href="#compare">Compare</a>
       <a href="#faq">FAQ</a>
-      <a class="gh" href="https://github.com/krishnashahane/freeskydive" rel="noopener noreferrer" aria-label="FreeSkydive on GitHub">
-        <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>
-        <span>GitHub</span>
+      <a class="gh" href="/source" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m8 7-5 5 5 5m8-10 5 5-5 5M14 4l-4 16"/></svg>
+        <span>Source</span>
       </a>
       <a class="btn btn-sm" href="#install">Download</a>
     </nav>
@@ -58,6 +59,7 @@
       <div class="aurora"><i class="a1"></i><i class="a2"></i><i class="a3"></i></div>
       <div class="stars s1"></div><div class="stars s2"></div>
       <div class="horizon"></div>
+      <div class="grid-floor"></div>
       <div class="spot"></div>
     </div>
     <div class="wrap hero-copy">
@@ -65,32 +67,49 @@
       <h1><span class="ln">Talk.</span><br><span class="ln"><span class="grad">It clicks.</span></span></h1>
       <p class="lede">FreeSkydive is a free voice and screen agent. Say what you want, and it sees your screen and clicks, types and scrolls in your apps, with the model you choose.</p>
       <div class="cta-row">
-        <a class="btn btn-hero" href="https://github.com/krishnashahane/freeskydive/releases/latest/download/FreeSkydive-macOS.dmg" rel="noopener noreferrer">
+        <a class="btn btn-hero" href="/download/mac" rel="noopener noreferrer">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3a1 1 0 0 1 1 1v9.59l3.3-3.3a1 1 0 1 1 1.4 1.42l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.42L11 13.6V4a1 1 0 0 1 1-1Zm-8 16a1 1 0 0 1 1-1h14a1 1 0 1 1 0 2H5a1 1 0 0 1-1-1Z"/></svg>
           Download for Mac
         </a>
         <a class="btn btn-ghost" href="#how">See how it works</a>
       </div>
-      <p class="fine">macOS 14+ on Apple silicon · Windows and Linux in preview, from source</p>
+      <p class="fine">macOS 14+ on M-series Macs · Windows and Linux in preview, from source</p>
     </div>
 
     <div class="wrap stage-wrap">
       <div class="stage">
         <div class="demo" role="img" aria-label="Example: FreeSkydive replying to an email, with a countdown before it sends">
-          <div class="menubar"><span class="apple"></span><b>Mail</b><span>File</span><span>Edit</span><span>View</span><span class="mb-right"><span class="mb-app"></span>Fri 9:41</span></div>
+          <div class="menubar">
+            <span class="mb-logo"></span><b>Mail</b><span>File</span><span>Edit</span><span>View</span><span>Mailbox</span><span>Message</span>
+            <span class="mb-right"><span class="mb-app"></span><i class="ic ic-wifi"></i><i class="ic ic-batt"></i><i class="ic ic-cc"></i><span class="mb-clock">Fri 9:41</span></span>
+          </div>
           <div class="win">
-            <div class="win-bar"><i></i><i></i><i></i><span>Mail</span></div>
+            <div class="win-bar">
+              <span class="lights"><i></i><i></i><i></i></span>
+              <span class="tb-title"><b>Inbox</b><small>3 messages, 1 unread</small></span>
+              <span class="tb-tools"><i class="ic ic-compose"></i><i class="ic ic-archive"></i><i class="ic ic-trash"></i><i class="ic ic-flag"></i></span>
+              <span class="search"><i class="ic ic-search"></i>Search</span>
+            </div>
             <div class="win-body">
-              <div class="side"><span class="on">Inbox</span><span>Sent</span><span>Drafts</span><span>Archive</span></div>
+              <div class="side">
+                <small>Favourites</small>
+                <span class="on"><i class="ic ic-inbox"></i>Inbox<em>1</em></span>
+                <span><i class="ic ic-sent"></i>Sent</span>
+                <span><i class="ic ic-draft"></i>Drafts</span>
+                <span><i class="ic ic-archive"></i>Archive</span>
+                <small>Smart</small>
+                <span><i class="ic ic-flag"></i>Flagged</span>
+              </div>
               <div class="list">
-                <div class="mail-row"><b>Grace</b><span>Lunch on Friday?</span><em class="replied"></em></div>
-                <div class="mail-row dim"><b>Team</b><span>Weekly notes</span></div>
-                <div class="mail-row dim"><b>Billing</b><span>Your receipt</span></div>
+                <div class="mail-row unread"><span class="av av-g">G</span><span class="mr"><b>Grace</b><time>9:12</time><span class="sub">Lunch on Friday?</span><span class="pre">Are you free for lunch on Friday? There is a new place…</span></span><em class="replied"></em></div>
+                <div class="mail-row dim"><span class="av av-t">T</span><span class="mr"><b>Team</b><time>8:30</time><span class="sub">Weekly notes</span><span class="pre">Here is what shipped this week and what is next…</span></span></div>
+                <div class="mail-row dim"><span class="av av-b">B</span><span class="mr"><b>Billing</b><time>Thu</time><span class="sub">Your receipt</span><span class="pre">Thanks for your order. Your receipt is attached…</span></span></div>
               </div>
               <div class="pane">
-                <div class="msg-head"><span class="avatar">G</span><span><b>Grace</b><small>Lunch on Friday?</small></span><span class="reply-btn">Reply</span></div>
+                <div class="msg-head"><span class="avatar">G</span><span class="mh"><b>Grace</b><small>To: you · Today at 9:12</small></span><span class="reply-btn"><i class="ic ic-reply"></i>Reply</span></div>
+                <p class="msg-subject">Lunch on Friday?</p>
                 <p class="msg-body">Are you free for lunch on Friday? There is a new place by the river.</p>
-                <div class="compose"><span class="to">To: Grace</span><p class="typed">Friday works, see you at noon.</p><span class="send-btn">Send</span></div>
+                <div class="compose"><span class="to">To: Grace</span><span class="re">Re: Lunch on Friday?</span><p class="typed">Friday works, see you at noon.</p><span class="send-btn"><i class="ic ic-sent"></i>Send</span></div>
               </div>
             </div>
             <div class="scan"></div>
@@ -110,7 +129,8 @@
             </div>
             <span class="timer"></span>
           </div>
-          <div class="toast"><span class="tick"></span>Sent to Grace</div>
+          <div class="toast"><span class="tick"></span><span><b>Sent to Grace</b><small>Re: Lunch on Friday?</small></span></div>
+          <div class="dock"><i class="d d1"></i><i class="d d2"></i><i class="d d3 open"></i><i class="d d4"></i><i class="d d5"></i><i class="d d6"></i><i class="d d7 open"></i></div>
           <div class="ring"></div>
           <div class="cursor"><i class="ripple"></i></div>
         </div>
@@ -127,11 +147,20 @@
       </div>
     </div>
 
+    <div class="wrap">
+      <dl class="stats">
+        <div><dt>Instant commands</dt><dd>~1<small>ms</small></dd></div>
+        <div><dt>Telemetry sent</dt><dd>0<small>bytes</small></dd></div>
+        <div><dt>Stops everything</dt><dd>2×<small>Esc</small></dd></div>
+        <div><dt>Open source</dt><dd>100<small>%</small></dd></div>
+      </dl>
+    </div>
+
     <div class="providers">
       <span class="muted">Works with the model you pick</span>
       <div class="marquee">
         <ul>
-          <li>OpenAI</li><li>Anthropic</li><li>Gemini</li><li>OpenRouter</li><li>DeepSeek</li><li>Ollama</li><li>LM Studio</li>
+          <li>Hosted frontier models</li><li>Model routers</li><li>Local models on your computer</li><li>Your own server</li><li>On-device speech</li><li>Free demo model, no key</li>
         </ul>
       </div>
     </div>
@@ -147,6 +176,36 @@
         <li><span class="num">3</span><h3>It acts</h3><p>One command at a time: click, type, scroll. It starts while you are still talking, and every step is logged.</p></li>
         <li><span class="num">4</span><h3>You stay in charge</h3><p>A countdown with Cancel before risky steps. Press <kbd>Esc</kbd> twice to stop everything.</p></li>
       </ol>
+    </div>
+  </section>
+
+  <section class="sec engine" id="engine">
+    <div class="wrap">
+      <p class="kicker">Under the hood</p>
+      <h2>Plan. Act. Check. Every step on the record.</h2>
+      <div class="engine-grid">
+        <ol class="phases">
+          <li><span class="ph ph-plan">Plan</span><h3>The model proposes one step</h3><p>It reads the newest changed frame and the app's on-screen elements, then picks a single command: click, type, scroll or press a key.</p></li>
+          <li><span class="ph ph-act">Act</span><h3>Code decides if it may run</h3><p>A safety gate on your computer checks every command before it runs. Sending, deleting, buying and passwords wait for you.</p></li>
+          <li><span class="ph ph-check">Check</span><h3>It watches the app respond</h3><p>It waits for the screen to change before the next step, and every request has a step limit, so it never runs away.</p></li>
+        </ol>
+        <figure class="trace">
+          <div class="trace-bar" aria-hidden="true"><span class="lights"><i></i><i></i><i></i></span><span>run log · local only</span><span class="rec">REC</span></div>
+          <ol class="log">
+            <li><time>09:41:02.114</time><b class="k-hear">hear</b><span>“Reply to Grace: Friday works, see you at noon.”</span></li>
+            <li><time>09:41:02.380</time><b class="k-see">see</b><span>frame 48 changed · Mail in front</span></li>
+            <li><time>09:41:02.912</time><b class="k-plan">plan</b><span>click “Lunch on Friday?” <em>turn 1 of 6</em></span></li>
+            <li><time>09:41:02.915</time><b class="k-gate">gate</b><span>click → allowed</span></li>
+            <li><time>09:41:03.020</time><b class="k-check">check</b><span>app responded in 105 ms</span></li>
+            <li><time>09:41:03.401</time><b class="k-plan">plan</b><span>click Reply · type the reply <em>turn 2 of 6</em></span></li>
+            <li><time>09:41:04.130</time><b class="k-plan">plan</b><span>click Send <em>turn 3 of 6</em></span></li>
+            <li><time>09:41:04.131</time><b class="k-gate">gate</b><span>sends a message → countdown 3 s, Cancel stops it</span></li>
+            <li><time>09:41:07.140</time><b class="k-you">you</b><span>no cancel · sent</span></li>
+            <li><time>09:41:07.252</time><b class="k-check">check</b><span>app responded in 112 ms · done ✓</span></li>
+          </ol>
+          <figcaption>Illustration with made-up data. Each action records six timings (observe, transport, inference, dispatch, app response, feedback) to a local run log; <code>freeskydive replay</code> prints them.</figcaption>
+        </figure>
+      </div>
     </div>
   </section>
 
@@ -200,24 +259,24 @@
   <section class="sec" id="compare">
     <div class="wrap">
       <p class="kicker">Compare</p>
-      <h2>FreeSkydive or OpenAI Skydive?</h2>
+      <h2>FreeSkydive or a closed agent?</h2>
       <div class="table">
         <!-- [html-validate-disable-block no-redundant-role: explicit roles keep table meaning when phones restyle rows (Safari drops it otherwise)] -->
         <table role="table">
-          <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col"><span class="sr">Feature</span></th><th role="columnheader" scope="col" class="us">FreeSkydive</th><th role="columnheader" scope="col">OpenAI Skydive</th></tr></thead>
+          <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col"><span class="sr">Feature</span></th><th role="columnheader" scope="col" class="us">FreeSkydive</th><th role="columnheader" scope="col">Typical closed agent</th></tr></thead>
           <tbody role="rowgroup">
-            <tr role="row"><th role="rowheader" scope="row">Price</th><td role="cell" class="us"><span class="mk yes" aria-hidden="true"></span>Free. Pay only your own model usage, or nothing with a local model.</td><td role="cell">Needs a paid ChatGPT plan</td></tr>
-            <tr role="row"><th role="rowheader" scope="row">Models</th><td role="cell" class="us"><span class="mk yes" aria-hidden="true"></span>OpenAI, Anthropic, Gemini, OpenRouter, DeepSeek, Ollama, LM Studio</td><td role="cell">OpenAI only</td></tr>
-            <tr role="row"><th role="rowheader" scope="row">Runs fully local</th><td role="cell" class="us"><span class="mk yes" aria-hidden="true"></span>Yes, with a local model and on-device speech</td><td role="cell"><span class="mk no" aria-hidden="true"></span>No</td></tr>
-            <tr role="row"><th role="rowheader" scope="row">Platforms</th><td role="cell" class="us"><span class="mk yes" aria-hidden="true"></span>Mac; Windows and Linux in preview</td><td role="cell">macOS</td></tr>
+            <tr role="row"><th role="rowheader" scope="row">Price</th><td role="cell" class="us"><span class="mk yes" aria-hidden="true"></span>Free. Pay only your own model usage, or nothing with a local model.</td><td role="cell">Usually needs a paid plan</td></tr>
+            <tr role="row"><th role="rowheader" scope="row">Models</th><td role="cell" class="us"><span class="mk yes" aria-hidden="true"></span>Any: hosted models, model routers, local models or your own server</td><td role="cell">One vendor's models</td></tr>
+            <tr role="row"><th role="rowheader" scope="row">Runs fully local</th><td role="cell" class="us"><span class="mk yes" aria-hidden="true"></span>Yes, with a local model and on-device speech</td><td role="cell"><span class="mk no" aria-hidden="true"></span>Usually not</td></tr>
+            <tr role="row"><th role="rowheader" scope="row">Platforms</th><td role="cell" class="us"><span class="mk yes" aria-hidden="true"></span>Mac; Windows and Linux in preview</td><td role="cell">Often one platform</td></tr>
             <tr role="row"><th role="rowheader" scope="row">Source code</th><td role="cell" class="us"><span class="mk yes" aria-hidden="true"></span>Open, MIT. Read every line.</td><td role="cell"><span class="mk no" aria-hidden="true"></span>Closed</td></tr>
-            <tr role="row"><th role="rowheader" scope="row">Acts without moving your pointer</th><td role="cell" class="us"><span class="mk yes" aria-hidden="true"></span>Yes, Background mode</td><td role="cell">Not stated</td></tr>
-            <tr role="row"><th role="rowheader" scope="row">Other agents can drive it</th><td role="cell" class="us"><span class="mk yes" aria-hidden="true"></span>Yes, built-in MCP server</td><td role="cell">Not stated</td></tr>
-            <tr role="row"><th role="rowheader" scope="row">Telemetry</th><td role="cell" class="us"><span class="mk yes" aria-hidden="true"></span>None</td><td role="cell">Not stated</td></tr>
+            <tr role="row"><th role="rowheader" scope="row">Acts without moving your pointer</th><td role="cell" class="us"><span class="mk yes" aria-hidden="true"></span>Yes, Background mode</td><td role="cell">Varies</td></tr>
+            <tr role="row"><th role="rowheader" scope="row">Other agents can drive it</th><td role="cell" class="us"><span class="mk yes" aria-hidden="true"></span>Yes, built-in MCP server</td><td role="cell">Varies</td></tr>
+            <tr role="row"><th role="rowheader" scope="row">Telemetry</th><td role="cell" class="us"><span class="mk yes" aria-hidden="true"></span>None</td><td role="cell">Usually some</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="fine">Not affiliated with OpenAI. Comparison based on public information as of December 2026; check each product for current details.</p>
+      <p class="fine">Compared with typical closed, single-vendor computer agents as of December 2026; check each product for current details.</p>
     </div>
   </section>
 
@@ -226,13 +285,14 @@
       <p class="kicker">FAQ</p>
       <h2>Questions, answered</h2>
       <details><summary>Is it really free?</summary><p>Yes. The code is MIT licensed. You pay only for the model API you use, or nothing with a local model.</p></details>
-      <details><summary>Do I need an API key?</summary><p>No. Pick <b>Demo</b> for a scripted model with no key and no network, or <b>Local</b> to use Ollama on your own computer. Keys you do add are saved in your login Keychain.</p></details>
+      <details><summary>Do I need an API key?</summary><p>No. Pick <b>Demo</b> for a scripted model with no key and no network, or <b>Local</b> to use a model running on your own computer. Keys you do add are saved in your login Keychain.</p></details>
       <details><summary>What leaves my computer?</summary><p>Only what the model you chose needs: changed screen frames, your request, and audio if you use hosted speech. With a local planner, the local decision model and typed requests, nothing leaves. There is no telemetry. <a href="/privacy">Details</a>.</p></details>
       <details><summary>Will it take over my mouse?</summary><p>Only in Drive mode, which you turn on yourself. Background mode acts inside an app without moving your pointer.</p></details>
       <details><summary>How do I stop it?</summary><p>Press <kbd>Esc</kbd> twice. Everything stops.</p></details>
       <details><summary>Will it send or buy without asking?</summary><p>No. Sending messages, deleting, buying and paying always wait for your confirmation. That check runs in code on your computer, not in the model.</p></details>
-      <details><summary>Why does macOS warn when I open it?</summary><p>The app is not signed with an Apple Developer ID yet. Open it once, then click <b>Open Anyway</b> in System Settings › Privacy &amp; Security. The one-line installer verifies the download first and handles this for you.</p></details>
-      <details><summary>Does it run on Windows or Linux?</summary><p>Yes, as previews you build from source. See the guide on GitHub.</p></details>
+      <details><summary>Can I see what it did?</summary><p>Yes. A run log records each action with its timings in a file on your computer: always for command-line runs, and for app sessions once you turn run logs on. <code>freeskydive replay</code> prints a run step by step. Nothing is uploaded.</p></details>
+      <details><summary>Why does my Mac warn when I open it?</summary><p>The app is not notarized yet. Open it once, then click <b>Open Anyway</b> in System Settings › Privacy &amp; Security. The one-line installer verifies the download first and handles this for you.</p></details>
+      <details><summary>Does it run on Windows or Linux?</summary><p>Yes, as previews you build from source. See the <a href="/guide" rel="noopener noreferrer">guide</a>.</p></details>
     </div>
   </section>
 
@@ -241,8 +301,8 @@
       <p class="kicker">Install</p>
       <h2>Your computer, by voice. Free.</h2>
 
-      <a class="dl-main" href="https://github.com/krishnashahane/freeskydive/releases/latest/download/FreeSkydive-macOS.dmg" rel="noopener noreferrer">
-        <span><b>Download FreeSkydive for Mac</b><small>macOS 14 or later · Apple silicon · .dmg</small></span>
+      <a class="dl-main" href="/download/mac" rel="noopener noreferrer">
+        <span><b>Download FreeSkydive for Mac</b><small>macOS 14 or later · M-series Macs · .dmg</small></span>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3a1 1 0 0 1 1 1v9.59l3.3-3.3a1 1 0 1 1 1.4 1.42l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.42L11 13.6V4a1 1 0 0 1 1-1Zm-8 16a1 1 0 0 1 1-1h14a1 1 0 1 1 0 2H5a1 1 0 0 1-1-1Z"/></svg>
       </a>
 
@@ -256,7 +316,7 @@
       <h3>Build from source</h3>
       <p class="muted small">Needs the Command Line Tools (<code>xcode-select --install</code>) and Python 3.11+ or uv.</p>
       <div class="code">
-        <pre id="src-cmd"><code>git clone https://github.com/krishnashahane/freeskydive
+        <pre id="src-cmd"><code>git clone https://freeskydive.vercel.app/freeskydive.git
 cd freeskydive &amp;&amp; make app
 open app/build/FreeSkydive.app</code></pre>
         <button class="copy" type="button" data-copy="src-cmd">Copy</button>
@@ -279,13 +339,13 @@ make doctor   # what is missing, in plain words</code></pre>
       <p class="muted small">Talk. It clicks. Free and open source.</p>
     </div>
     <nav aria-label="Footer">
-      <a href="https://github.com/krishnashahane/freeskydive" rel="noopener noreferrer">GitHub</a>
-      <a href="https://github.com/krishnashahane/freeskydive/blob/main/docs/GUIDE.md" rel="noopener noreferrer">Guide</a>
-      <a href="https://github.com/krishnashahane/freeskydive/blob/main/SECURITY.md" rel="noopener noreferrer">Security</a>
+      <a href="/source" rel="noopener noreferrer">Source</a>
+      <a href="/guide" rel="noopener noreferrer">Guide</a>
+      <a href="/security" rel="noopener noreferrer">Security</a>
       <a href="/privacy">Privacy</a>
     </nav>
   </div>
-  <div class="wrap fine legal">MIT licensed. Not affiliated with OpenAI.</div>
+  <div class="wrap fine legal">MIT licensed. An independent open-source project.</div>
   <p class="wordmark" aria-hidden="true">FreeSkydive</p>
 </footer>
 </body>
