@@ -308,7 +308,7 @@
       [".steps > li", 0, 4], ["#modes .cards > li", 0, 1], ["#use-cases .cards > li", 0, 1],
       [".checks > li", 0, 1], [".table tbody tr", 0, 1], ["#faq details", 0, 1],
       [".dl-main", 0, 0], ["#install h3", 0, 0], ["#install .small", 0, 0], ["#install .code", 0, 0],
-      ["#compare .fine", 0, 0]
+      ["#compare .fine", 0, 0], [".stats > div", 0, 1], [".phases > li", 0, 2], [".trace", 2, 0]
     ];
     var targets = [];
     groups.forEach(function (g) {
@@ -324,8 +324,8 @@
     });
     var show = function (el) {
       el.classList.add("in");
-      var steps = el.closest(".steps");
-      if (steps) steps.classList.add("drawn");
+      var line = el.closest(".steps, .phases");
+      if (line) line.classList.add("drawn");
       if (el.classList.contains("type")) {
         var code = el.querySelector("code");
         if (code) code.style.setProperty("--n", String(code.textContent.length));
